@@ -5,4 +5,5 @@ Student Name: - Abhishek Paliwal
 Registration Number: - 12605772
 Course / Section: -  BCA / D1P2601
 LeetCode Profile: - 
-GitHub Repository: https://github.com/your-username/CA3-LeetCode-C 
+GitHub Repository: Abhishekpaliwal18/CA3-LeetCode-C_35
+
