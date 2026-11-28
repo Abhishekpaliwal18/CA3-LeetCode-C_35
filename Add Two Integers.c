@@ -9,7 +9,7 @@ int main() {
     int num2 = 5;
     
     int result = sum(num1, num2);
-    printf("Sum: %d\n", result); // Output: Sum: 17
+    printf("Sum: %d\n", result); 
     
     return 0;
 }
