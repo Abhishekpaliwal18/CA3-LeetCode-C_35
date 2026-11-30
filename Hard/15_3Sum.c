@@ -1,65 +1,63 @@
-#include <stdio.h>
-
-int main() {
-    int nums[100];
-    int n, i, j, temp;
-    int found = 0;
-
-    printf("How many elements? ");
-    scanf("%d", &n);
-
-    printf("Enter %d elements: ", n);
-    for (i = 0; i < n; i++) {
-        scanf("%d", &nums[i]);
-    }
-
-    // Step 1: sort the array (bubble sort)
-    for (i = 0; i < n - 1; i++) {
-        for (j = 0; j < n - 1 - i; j++) {
-            if (nums[j] > nums[j + 1]) {
-                temp = nums[j];
+int** threeSum(int* nums, int numsSize, int* returnSize, int** returnColumnSizes) 
+{
+    int** result = (int**)malloc(numsSize * numsSize * sizeof(int*));
+    *returnColumnSizes = (int*)malloc(numsSize * numsSize * sizeof(int));
+    *returnSize = 0;
+    // Step 1: Sort the array using Bubble Sort
+    for (int i = 0; i < numsSize - 1; i++) 
+    {
+        for (int j = 0; j < numsSize - 1 - i; j++) 
+        {
+            if (nums[j] > nums[j + 1]) 
+            {
+                int temp = nums[j];
                 nums[j] = nums[j + 1];
                 nums[j + 1] = temp;
             }
         }
     }
-
-    // Step 2: fix one number and search for the other two
-    printf("Triplets with sum 0:\n");
-    for (i = 0; i < n - 2; i++) {
-
-        if (i > 0 && nums[i] == nums[i - 1]) {
-            continue;                       
+    // Step 2: Find triplets
+    for (int i = 0; i < numsSize - 2; i++) 
+    {
+        // Skip duplicate numbers
+        if (i > 0 && nums[i] == nums[i - 1]) 
+        {
+            continue;
         }
-
         int left = i + 1;
-        int right = n - 1;
-
-        while (left < right) {
+        int right = numsSize - 1;
+        while (left < right) 
+        {
             int sum = nums[i] + nums[left] + nums[right];
-
-            if (sum == 0) {
-                printf("[%d, %d, %d]\n", nums[i], nums[left], nums[right]);
-                found = 1;
+            if (sum == 0) 
+            {
+                result[*returnSize] = (int*)malloc(3 * sizeof(int));
+                result[*returnSize][0] = nums[i];
+                result[*returnSize][1] = nums[left];
+                result[*returnSize][2] = nums[right];
+                (*returnColumnSizes)[*returnSize] = 3;
+                (*returnSize)++;
                 left++;
                 right--;
-                while (left < right && nums[left] == nums[left - 1]) {
-                    left++;                 
+                // Skip duplicate elements
+                while (left < right && nums[left] == nums[left - 1]) 
+                {
+                    left++;
                 }
-                while (left < right && nums[right] == nums[right + 1]) {
-                    right--;                
+                while (left < right && nums[right] == nums[right + 1]) 
+                {
+                    right--;
                 }
-            } else if (sum < 0) {
-                left++;                     
-            } else {
-                right--;                    
+            }
+            else if (sum < 0) 
+            {
+                left++;
+            }
+            else 
+            {
+                right--;
             }
         }
     }
-
-    if (found == 0) {
-        printf("No triplet found\n");
-    }
-
-    return 0;
+    return result;
 }
