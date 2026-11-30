@@ -1,35 +1,20 @@
-#include <stdio.h>
-#include <string.h>
-#include <ctype.h>
-
-int main() {
-    char text[200];
-
-    printf("Enter a string: ");
-    fgets(text, sizeof(text), stdin);       
-
+bool isPalindrome(char* s) {
     int left = 0;
-    int right = strlen(text) - 1;
-    int isPalindrome = 1;                   
-
+    int right = strlen(s) - 1;
     while (left < right) {
-        if (!isalnum(text[left])) {
+        if (!isalnum(s[left])) {
             left++;
-        } else if (!isalnum(text[right])) {
+        }
+        else if (!isalnum(s[right])) {
             right--;
-        } else {
-            if (tolower(text[left]) != tolower(text[right])) {
-                isPalindrome = 0;           
-                break;
+        }
+        else {
+            if (tolower(s[left]) != tolower(s[right])) {
+                return false;
             }
             left++;
             right--;
         }
     }
-    if (isPalindrome) {
-        printf("true - it is a palindrome\n");
-    } else {
-        printf("false - it is not a palindrome\n");
-    }
-    return 0;
+    return true;
 }
