@@ -1,27 +1,11 @@
-#include <stdio.h>
-
-int main() {
-    int nums[100];
-    int n, i, j;
+int numIdenticalPairs(int* nums, int numsSize) {
     int pairs = 0;
-
-    printf("How many elements? ");
-    scanf("%d", &n);
-
-    printf("Enter %d elements: ", n);
-    for (i = 0; i < n; i++) {
-        scanf("%d", &nums[i]);
-    }
-
-    for (i = 0; i < n; i++) {
-        for (j = i + 1; j < n; j++) {      
+    for (int i = 0; i < numsSize; i++) {
+        for (int j = i + 1; j < numsSize; j++) {
             if (nums[i] == nums[j]) {
                 pairs++;
             }
         }
     }
-
-    printf("Number of good pairs = %d\n", pairs);
-
-    return 0;
+    return pairs;
 }
