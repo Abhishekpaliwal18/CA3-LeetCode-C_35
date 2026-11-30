@@ -1,27 +1,12 @@
-#include <stdio.h>
+int* getConcatenation(int* nums, int numsSize, int* returnSize) 
+{
+    int* ans = (int*)malloc(2 * numsSize * sizeof(int));
+    *returnSize = 2 * numsSize;
+    // Copy the original array two times
+    for (int i = 0; i < numsSize; i++) {
+        ans[i] = nums[i];
 
-int main() {
-    int nums[100], ans[200];
-    int n, i;
-
-    printf("How many elements? ");
-    scanf("%d", &n);
-
-    printf("Enter %d elements: ", n);
-    for (i = 0; i < n; i++) {
-        scanf("%d", &nums[i]);
+        ans[i + numsSize] = nums[i];
     }
-
-    for (i = 0; i < n; i++) {
-        ans[i] = nums[i];         
-        ans[i + n] = nums[i];      
-    }
-
-    printf("New array: ");
-    for (i = 0; i < 2 * n; i++) {
-        printf("%d ", ans[i]);
-    }
-    printf("\n");
-
-    return 0;
+    return ans;
 }
