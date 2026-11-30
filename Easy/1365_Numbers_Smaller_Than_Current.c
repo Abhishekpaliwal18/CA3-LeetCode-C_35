@@ -1,31 +1,13 @@
-#include <stdio.h>
-
-int main() {
-    int nums[100], count[100];
-    int n, i, j;
-
-    printf("How many elements? ");
-    scanf("%d", &n);
-
-    printf("Enter %d elements: ", n);
-    for (i = 0; i < n; i++) {
-        scanf("%d", &nums[i]);
-    }
-
-    for (i = 0; i < n; i++) {
-        count[i] = 0;                       
-        for (j = 0; j < n; j++) {
-            if (j != i && nums[j] < nums[i]) {
+int* smallerNumbersThanCurrent(int* nums, int numsSize, int* returnSize) {
+    int* count = (int*)malloc(numsSize * sizeof(int));
+    *returnSize = numsSize;
+    for (int i = 0; i < numsSize; i++) {
+        count[i] = 0;
+        for (int j = 0; j < numsSize; j++) {
+            if (nums[j] < nums[i]) {
                 count[i]++;
             }
         }
     }
-
-    printf("Result: ");
-    for (i = 0; i < n; i++) {
-        printf("%d ", count[i]);
-    }
-    printf("\n");
-
-    return 0;
+    return count;
 }
